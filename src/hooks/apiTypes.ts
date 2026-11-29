@@ -1,5 +1,10 @@
 export type RideStatus = "Aberta" | "Lotada" | "Concluída" | "Cancelada";
 
+// Rides that are still happening: completed and cancelled rides belong to the trip history
+export function isActiveRideStatus(status: RideStatus | undefined): boolean {
+  return status === undefined || status === "Aberta" || status === "Lotada";
+}
+
 export type RideRequestStatus =
   | "Pendente"
   | "Aceita"
@@ -61,6 +66,8 @@ export interface RideRequestResponseDto {
   vehiclePlate?: string;
   passengerName: string | null;
   status: RideRequestStatus;
+  // Status of the ride itself (API v1.5.0+). Missing on older API versions
+  rideStatus?: RideStatus;
   meetingPointSuggestion: string | null;
   phoneNumber: string | null;
 }
