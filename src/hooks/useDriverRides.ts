@@ -1,5 +1,8 @@
 import { api } from "@/services/api";
-import type { RideResponseDto } from "@/src/hooks/apiTypes";
+import {
+  isActiveRideStatus,
+  type RideResponseDto,
+} from "@/src/hooks/apiTypes";
 import {
   ensureApiCommandSuccess,
   ensureApiSuccess,
@@ -82,7 +85,8 @@ export function useDriverRides() {
 
   return {
     rides,
-    activeRides: rides.filter((ride) => ride.status !== "Cancelada"),
+    // Completed rides (API v1.5.0+) cannot be cancelled anymore, so only open or full rides are listed
+    activeRides: rides.filter((ride) => isActiveRideStatus(ride.status)),
     isLoading,
     error,
     actionError,

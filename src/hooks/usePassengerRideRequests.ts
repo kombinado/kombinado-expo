@@ -4,7 +4,10 @@ import {
   ensureApiSuccess,
   getErrorMessage,
 } from "@/src/hooks/apiHookUtils";
-import type { RideRequestResponseDto } from "@/src/hooks/apiTypes";
+import {
+  isActiveRideStatus,
+  type RideRequestResponseDto,
+} from "@/src/hooks/apiTypes";
 import { useCallback, useEffect, useState } from "react";
 
 export function usePassengerRideRequests() {
@@ -25,8 +28,13 @@ export function usePassengerRideRequests() {
         response,
         "Não foi possível carregar suas solicitações.",
       );
-      setRequests(data);
-      return data;
+      // Since API v1.5.0, an accepted request keeps "Aceita" when the ride is completed or
+      // cancelled. Those rides go to the trip history (Extensão V), so they leave this list
+      const activeRequests = data.filter((request) =>
+        isActiveRideStatus(request.rideStatus),
+      );
+      setRequests(activeRequests);
+      return activeRequests;
     } catch (err) {
       const message = getErrorMessage(
         err,
