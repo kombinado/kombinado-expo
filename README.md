@@ -5,7 +5,7 @@ Este é o front-end móvel construído com **React Native**, **Expo** e **Native
 
 ## 🚀 Status do Projeto e Funcionalidades
 
-O aplicativo possui uma arquitetura robusta e profissional, dividido em fluxos de **Autenticação**, **Passageiro** e **Motorista**, totalmente integrado com nossa API em `.NET 8` (requer a **API v1.3.0** ou mais recente).
+O aplicativo possui uma arquitetura robusta e profissional, dividido em fluxos de **Autenticação**, **Passageiro** e **Motorista**, totalmente integrado com nossa API em `.NET 10` (recomendada a **API v1.5.0**; funciona a partir da v1.3.0).
 
 ### 🛡️ Autenticação e Segurança
 * **Armazenamento Criptografado**: Uso do `expo-secure-store` para guardar tokens (Access e Refresh) de forma inviolável no chaveiro do sistema operacional.
@@ -15,6 +15,7 @@ O aplicativo possui uma arquitetura robusta e profissional, dividido em fluxos d
 
 ### 👤 Perfil e UX
 * **Telas Premium e Responsivas**: Interface fluida desenvolvida com `NativeWind` (Tailwind CSS), abrangendo desde o Login e Cadastro até os *Dashboards* de caronas.
+* **Identidade Visual do IFTM**: Cores do Instituto (verde e preto) aplicadas em todas as telas, centralizadas em tokens de cor (`src/theme/colors.ts` e `tailwind.config.js`).
 * **Edição de Perfil**: O usuário atualiza nome, WhatsApp e curso; motoristas também atualizam modelo, cor, placa e vagas do veículo.
 * **Tratamento de Dados**: Máscaras de entrada (como o número de WhatsApp) são aplicadas na interface e os dados são limpos antes de serem enviados para a API.
 * **Estados de Carregamento, Erro e Vazio**: Todas as telas usam os mesmos componentes (`LoadingState`, `ErrorState` com "Tentar novamente", `EmptyState` e `ErrorBanner`), exibindo as mensagens da API em português.
@@ -24,10 +25,10 @@ O aplicativo possui uma arquitetura robusta e profissional, dividido em fluxos d
 * **Busca de Caronas**: Passageiros podem buscar caronas disponíveis (`Home`) filtrando por origem ou destino utilizando a barra de busca. O card mostra o nome do motorista, e caronas já solicitadas não aparecem no feed.
 * **Destino no Google Maps**: O destino da carona abre direto no Google Maps.
 * **Solicitação de Vagas e Paradas**: Possibilidade de pedir carona enviando o local exato onde o passageiro deseja embarcar (`SuggestStopModal`).
-* **Painel do Motorista**: Área exclusiva (`Motorista`) para o usuário visualizar e gerenciar as caronas que ele mesmo publicou.
+* **Painel do Motorista**: Área exclusiva (`Motorista`) para o usuário visualizar e gerenciar as caronas que ele mesmo publicou e que ainda estão abertas ou lotadas. Caronas concluídas ou canceladas saem da lista.
 * **Criação de Caronas**: Motoristas podem publicar novas rotas, definindo origem, destino, horário de saída e vagas, limitadas à capacidade do veículo informada no cadastro (1 a 8) (`CreateRideModal`).
 * **Gestão de Solicitações (Aceitar/Recusar)**: Motoristas podem visualizar em tempo real quem solicitou vaga na sua carona e aprovar ou recusar o pedido, visualizando a parada sugerida (`RequestsModal`).
-* **Acompanhamento de Status**: Passageiros acompanham o status dos seus pedidos (Pendente, Aceita ou Negada) diretamente no painel. Ao cancelar um pedido, ele sai da lista e a carona volta para o feed.
+* **Acompanhamento de Status**: Passageiros acompanham o status dos seus pedidos (Pendente, Aceita ou Negada) diretamente no painel. Ao cancelar um pedido, ele sai da lista e a carona volta para o feed. Pedidos de caronas concluídas ou canceladas também saem da lista.
 * **Contato por WhatsApp**: Após o aceite, passageiro e motorista podem conversar pelo WhatsApp com um toque.
 
 ## 🏗️ Arquitetura do Projeto
